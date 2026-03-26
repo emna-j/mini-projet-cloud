@@ -104,5 +104,12 @@ def get_stats():
         'visit_count': redis_client.get('visit_count') or 0
     }), 200
 
+import socket
+
+@app.route('/whoami')
+def whoami():
+    """Identifier quelle instance a répondu"""
+    return jsonify({'hostname': socket.gethostname()}), 200
+
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5001)
